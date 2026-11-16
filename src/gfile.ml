@@ -78,6 +78,8 @@ let read_comment graph line =
     Printf.printf "Unknown line:\n%s\n%!" line ;
     failwith "from_file"
 
+let export: string graph -> unit = assert false
+
 let from_file path =
 
   let infile = open_in path in
