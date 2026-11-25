@@ -11,6 +11,9 @@ build:
 	dune build src/ftest.exe
 	ls src/*.exe > /dev/null && ln -fs src/*.exe .
 
+test:
+	dune build test/my_test.exe
+
 format:
 	ocp-indent --inplace src/*
 

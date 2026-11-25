@@ -78,7 +78,31 @@ let read_comment graph line =
     Printf.printf "Unknown line:\n%s\n%!" line ;
     failwith "from_file"
 
-let export: string graph -> unit = assert false
+let export gr  =
+  let oc = open_out "test.txt" in 
+  output_string oc "digraph finite_state_machine {\n
+  fontname=\"Helvetica,Arial,sans-serif\"\n
+  node [fontname=\"Helvetica,Arial,sans-serif\"]\n
+  edge [fontname=\"Helvetica,Arial,sans-serif\"]\n
+  rankdir=LR;\n
+  node [shape = doublecircle];" ;
+
+  let print_node id = (output_string oc (string_of_int id) ;
+  output_string oc " ") in
+  n_iter_sorted gr print_node ;
+  output_string oc ";\n node [shape = circle];\n";
+
+  let print_arc a = output_string oc (string_of_int a.src) ;
+  output_string oc " -> ";
+  output_string oc (string_of_int a.tgt);
+  output_string oc " [label = \"";
+  output_string oc a.lbl ;
+  output_string oc "\"];\n" in
+
+  e_iter gr print_arc ;
+  output_string oc "\n}" ;
+  close_out oc;;
+
 
 let from_file path =
 

@@ -1,5 +1,6 @@
+open Mygraph
 open Gfile
-open Tools
+(*open Tools*)
 let () =
 
   (* Check the number of command-line arguments *)
@@ -27,9 +28,11 @@ let () =
 
   (* Open file *)
   let graph = from_file infile in
-
+  export graph ;
   (* Rewrite the graph that has been read. *)
   let () = write_file outfile graph in
+
+  
 
   ()
 

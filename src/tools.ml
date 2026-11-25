@@ -6,8 +6,8 @@ let clone_nodes gr =
   n_fold gr new_node new_gr ;;
 
 (* prend un graph et une fonction f, applique f à tous les arcs et renvoie le graph *)
-let gmap gr f = 
-  let new_f g a = new_arc g (f a) in
+let gmap gr f =
+  let new_f g a = new_arc g ({src = a.src; tgt = a.tgt; lbl = f a.lbl}) in
   let new_gr = clone_nodes gr in 
   e_fold gr new_f new_gr ;;
 
