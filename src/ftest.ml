@@ -1,6 +1,6 @@
 open Mygraph
 open Gfile
-(*open Tools*)
+open Tools
 let () =
 
   (* Check the number of command-line arguments *)
@@ -22,17 +22,25 @@ let () =
   and outfile = Sys.argv.(4)
   
   (* These command-line arguments are not used for the moment. *)
-  and _source = int_of_string Sys.argv.(2)
-  and _sink = int_of_string Sys.argv.(3)
+  and source = int_of_string Sys.argv.(2)
+  and sink = int_of_string Sys.argv.(3)
   in
 
   (* Open file *)
-  let graph = from_file infile in
-  export graph ;
+  let str_graph = from_file infile in
+  let graph = gmap str_graph int_of_string in
+
+  let path = find_path graph 0 2 in
+  match path with
+  | None -> Printf.printf "None"
+  | Some l -> let () = List.iter (Printf.printf "%d ") l ;
+
+  let flow = ford_fulkerson graph source sink in 
+  export flow ;
+
   (* Rewrite the graph that has been read. *)
-  let () = write_file outfile graph in
+  let () = write_file outfile str_graph in
 
   
 
-  ()
-
+  () in ()
