@@ -1,6 +1,6 @@
 open Graph
 open Printf
-    
+
 type path = string
 
 (* Format of text files:
@@ -30,7 +30,7 @@ let compute_y id =
   let sgn = if delta mod 2 = 0 then -1 else 1 in
 
   300 + sgn * (delta / 2) * 100
-  
+
 
 let write_file path graph =
 
@@ -46,9 +46,9 @@ let write_file path graph =
 
   (* Write all arcs *)
   let _ = e_fold graph (fun count arc -> fprintf ff "e %d %d %d %s\n" arc.src arc.tgt count arc.lbl ; count + 1) 0 in
-  
+
   fprintf ff "\n%% End of graph\n" ;
-  
+
   close_out ff ;
   ()
 
@@ -88,16 +88,16 @@ let export gr  =
   node [shape = doublecircle];" ;
 
   let print_node id = (output_string oc (string_of_int id) ;
-  output_string oc " ") in
+                       output_string oc " ") in
   n_iter_sorted gr print_node ;
   output_string oc ";\n node [shape = circle];\n";
 
   let print_arc a = output_string oc (string_of_int a.src) ;
-  output_string oc " -> ";
-  output_string oc (string_of_int a.tgt);
-  output_string oc " [label = \"";
-  output_string oc a.lbl ;
-  output_string oc "\"];\n" in
+    output_string oc " -> ";
+    output_string oc (string_of_int a.tgt);
+    output_string oc " [label = \"";
+    output_string oc a.lbl ;
+    output_string oc "\"];\n" in
 
   e_iter gr print_arc ;
   output_string oc "\n}" ;
@@ -134,7 +134,7 @@ let from_file path =
   in
 
   let final_graph = loop empty_graph in
-  
+
   close_in infile ;
   final_graph
-  
+

@@ -1,13 +1,13 @@
 (executable
- (name ftest)
- (modules ftest)
- (libraries mygraph)
+   (name ftest)
+   (modules ftest)
+   (libraries mygraph)
  ;; (libraries)
  ;; Disable some warnings
  ;; (flags (:standard -w -6))
  ;; Link to executable in main dir
- (promote (until-clean)))
+  (promote (until-clean)))
 
 (library
- (name mygraph)
- (modules tools gfile graph))
+   (name mygraph)
+   (modules tools gfile graph))
