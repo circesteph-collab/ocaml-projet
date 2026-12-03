@@ -16,6 +16,8 @@ val init_flow_graph: int graph -> int graph
   finds the flow max and updates the flow graph*)
 val update_flow_graph: int graph -> id list -> int graph
 
+val is_in : 'a -> 'a list -> bool
+
 val print_list : int list -> unit
 
 (*find_path gr src sink finds a path in gr from src to sink and returns it

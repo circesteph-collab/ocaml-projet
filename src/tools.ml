@@ -89,17 +89,16 @@ let print_list l =
   Printf.printf "\n%!" ;;
 
 let rec find_path_loop gr node snk acu =
-  let arcs = out_arcs gr node in 
-  Printf.printf "search %d to %d \n%!" node snk ;
+  let arcs = out_arcs gr node in
   let rec loop gr node snk arcs = 
     match arcs with
-    | [] -> Printf.printf "no out_arcs\n%!" ; None
+    | [] -> None
     | a :: rest ->
       if a.lbl > 0 && not (is_in a.tgt acu) then
-        begin if a.tgt = snk then (Some (snk::acu)) else
+        begin if a.tgt = snk then (Some [snk]) else
           match (find_path_loop gr a.tgt snk (a.tgt::acu)) with
             | None -> loop gr node snk rest
-            | Some _path -> Some (a.tgt :: acu)
+            | Some path -> Some (a.tgt :: path)
         end
       else loop gr node snk rest
   in loop gr node snk arcs
@@ -121,13 +120,15 @@ let clean_graph gr base_gr =
 (*constructs a flow graph with maximum flow using the ford-fulkerson algorithm*)
 let ford_fulkerson gr src sink = 
   let flow_gr = init_flow_graph gr in 
-  let rec fulkerson flow_gr src sink = begin
-    match find_path gr src sink with
-    | None -> Printf.printf "None\n%!" ; flow_gr
-    | Some l -> 
-      List.iter (Printf.printf "%d %!") l ;
-      let new_flow_gr = update_flow_graph flow_gr l in 
-      fulkerson new_flow_gr src sink end
+  let rec fulkerson flow_gr src sink =
+    begin
+      match find_path gr src sink with
+      | None -> Printf.printf "No path\n%!" ; flow_gr
+      | Some l -> 
+        List.iter (Printf.printf "%d %!") l ;
+        let new_flow_gr = update_flow_graph flow_gr (src::l) in 
+        fulkerson new_flow_gr src sink
+    end
   in 
   let fulk = fulkerson flow_gr src sink in
   clean_graph fulk gr 
