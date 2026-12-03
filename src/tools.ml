@@ -41,8 +41,8 @@ let rec flow_max gr path min  =
 (*takes a list of nodes (path) from the tgt to the src,
   finds the flow max and updates the flow graph*)
 let update_flow_graph gr path = 
-  let revpath = List.rev path in
-  let maxf = flow_max gr revpath Int.max_int in 
+  let rev_path = List.rev path in
+  let maxf = flow_max gr rev_path Int.max_int in 
   let rec loop gr path maxf = match path with
     | [] -> gr
     | [_] -> gr
@@ -50,7 +50,7 @@ let update_flow_graph gr path =
       let gr2 = add_arc gr id1 id2 (- maxf) in
       let gr3 = add_arc gr2 id2 id1 maxf in 
       loop gr3 (id2 :: rest) maxf
-  in loop gr revpath maxf
+  in loop gr rev_path maxf
 ;;
 
 (*
@@ -79,30 +79,36 @@ let rec find_path_loop gr src node snk l =
       | Some l2 -> find_path_loop gr src x snk (Some (x::l2))
 ;;*)
 
+let rec is_in e l = match l with
+| [] -> false
+| x :: rest -> if x=e then true else is_in e rest 
+;;
 
-let rec find_path_loop gr src node snk =
-  if src = snk then (Some [snk]) else
-  let arcs = out_arcs gr src in 
-  List.iter (fun arc -> Printf.printf "%d\n%!" arc.tgt) arcs ;  
-  let rec loop gr src node snk arcs = 
+let print_list l =
+  List.iter (Printf.printf "%d %!") l ;
+  Printf.printf "\n%!" ;;
+
+let rec find_path_loop gr node snk acu =
+  let arcs = out_arcs gr node in 
+  Printf.printf "search %d to %d \n%!" node snk ;
+  let rec loop gr node snk arcs = 
     match arcs with
-    | [] -> None
+    | [] -> Printf.printf "no out_arcs\n%!" ; None
     | a :: rest ->
-      if a.lbl > 0 then
-        begin if a.tgt = snk then (Some [a.tgt]) else
-          if a.tgt = src then None
-          else match (find_path_loop gr src a.tgt snk) with
-            | None -> loop gr src node snk rest
-            | Some path -> Some (a.tgt :: path)
+      if a.lbl > 0 && not (is_in a.tgt acu) then
+        begin if a.tgt = snk then (Some (snk::acu)) else
+          match (find_path_loop gr a.tgt snk (a.tgt::acu)) with
+            | None -> loop gr node snk rest
+            | Some _path -> Some (a.tgt :: acu)
         end
-      else loop gr src node snk rest
-  in loop gr src node snk arcs
+      else loop gr node snk rest
+  in loop gr node snk arcs
 ;; 
 
 
 (*find_path gr src sink finds a path in gr from src to sink and returns it
   in the form of a list of nodes from the sink to the src*)
-let find_path gr src snk = find_path_loop gr src src snk ;;
+let find_path gr src snk = find_path_loop gr src snk [src] ;;
 
 let clean_graph gr base_gr =
   let new_gr = clone_nodes gr in 
@@ -117,8 +123,9 @@ let ford_fulkerson gr src sink =
   let flow_gr = init_flow_graph gr in 
   let rec fulkerson flow_gr src sink = begin
     match find_path gr src sink with
-    | None -> flow_gr
+    | None -> Printf.printf "None\n%!" ; flow_gr
     | Some l -> 
+      List.iter (Printf.printf "%d %!") l ;
       let new_flow_gr = update_flow_graph flow_gr l in 
       fulkerson new_flow_gr src sink end
   in 
