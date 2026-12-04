@@ -1,0 +1,5 @@
+(test
+ (name my_test)
+ (libraries mygraph)
+ (modes byte exe)
+ (deps graph1.txt))
