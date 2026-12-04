@@ -11,4 +11,4 @@
 
 (library
  (name mygraph)
- (modules tools gfile graph))
+ (modules tools gfile graph ford))

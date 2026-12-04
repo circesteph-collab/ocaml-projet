@@ -1,6 +1,8 @@
 open Mygraph
-open Gfile
 open Tools
+open Gfile
+open Ford
+
 let () =
 
   (* Check the number of command-line arguments *)
@@ -32,6 +34,8 @@ let () =
 
   let flow = ford_fulkerson graph source sink in 
   let str_flow = gmap flow string_of_int in
+
+  export str_flow source sink infile ;
 
   (* Rewrite the graph that has been read. *)
   let () = write_file outfile str_flow in

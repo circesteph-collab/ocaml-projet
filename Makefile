@@ -2,7 +2,7 @@
 
 src?=0
 dst?=5
-graph?=graph1.txt
+graph?=graph1
 
 all: build
 
@@ -11,8 +11,9 @@ build:
 	dune build src/ftest.exe
 	ls src/*.exe > /dev/null && ln -fs src/*.exe .
 
-test:
-	dune build test/my_test.exe
+debug:
+	dune build src/ftest.bc
+	ocamldebug _build/default/src/ftest.bc
 
 format:
 	ocp-indent --inplace src/*
@@ -22,11 +23,15 @@ edit:
 
 demo: build
 	@echo "\n   ⚡  EXECUTING  ⚡\n"
-	./ftest.exe graphs/${graph} $(src) $(dst) outfile
+	./ftest.exe graphs/${graph}.txt $(src) $(dst) outfile
 	@echo "\n   🥁  RESULT (content of outfile)  🥁\n"
 	@cat outfile
+	dot -Tsvg sol/graphs/${graph}.txt > sol/graphs/${graph}.svg
+	eom sol/graphs/${graph}.svg
 
 clean:
 	find -L . -name "*~" -delete
 	rm -f *.exe
+	rm -f *.bc
+	rm -f outfile
 	dune clean
