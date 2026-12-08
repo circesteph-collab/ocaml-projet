@@ -2,6 +2,7 @@ _build/
 outfile
 *~
 *.exe
-sol/graphs/*
+sol/graphs/*.svg
+sol/graphs/*.txt
 .merlin
 .vscode/*

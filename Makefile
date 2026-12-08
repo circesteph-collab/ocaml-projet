@@ -26,11 +26,11 @@ demo: build
 	./ftest.exe graphs/${graph}.txt $(src) $(dst) outfile
 	@echo "\n   🥁  RESULT (content of outfile)  🥁\n"
 	@cat outfile
-	if command -v dot ; then
-		dot -Tsvg sol/graphs/${graph}.txt > sol/graphs/${graph}.svg
-		if command -v eom ; then
-			eom sol/graphs/${graph}.svg
-		fi
+	if command -v dot ; then \
+		dot -Tsvg sol/graphs/${graph}.txt > sol/graphs/${graph}.svg ;\
+		if command -v eom ; then \
+			eom sol/graphs/${graph}.svg ; \
+		fi \
 	fi
 
 clean:
